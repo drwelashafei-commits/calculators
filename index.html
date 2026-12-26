@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحاسبات الطبية | د. ولاء نبيل الشافعي</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-light: #f0fdfa;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --bg-color: #f8fafc;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            padding: 20px 15px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 480px;
+        }
+        .header {
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: white;
+            padding: 24px 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+        }
+        .header h1 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .card {
+            display: block;
+            background: white;
+            text-decoration: none;
+            color: inherit;
+            padding: 18px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .card:hover, .card:active {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .icon {
+            background: var(--primary-light);
+            color: var(--primary);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            padding-right: 54px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>د. ولاء نبيل الشافعي</h1>
+            <p>أخصائي التغذية العلاجية | الحاسبات الصحية المجانية</p>
+        </div>
+
+        <a href="calories.html" class="card">
+            <div class="card-header">
+                <div class="icon">🔥</div>
+                <div class="card-title">حاسبة السعرات الحرارية ومؤشر الكتلة</div>
+            </div>
+            <div class="card-desc">
+                احسب معدل الحرق الأساسي (BMR)، السعرات اليومية، ومؤشر كتلة الجسم بناءً على بياناتك ومستوى نشاطك.
+            </div>
+        </a>
+
+        <a href="ideal-weight.html" class="card">
+            <div class="card-header">
+                <div class="icon">💧</div>
+                <div class="card-title">حاسبة الوزن المثالي واحتياج الماء</div>
+            </div>
+            <div class="card-desc">
+                تعرف على الوزن الصحي المناسب لطولك وكمية الماء اليومية التي يحتاجها جسمك مع مراعاة ممارسة الرياضة.
+            </div>
+        </a>
+
+        <a href="comprehensive.html" class="card">
+            <div class="card-header">
+                <div class="icon">🩺</div>
+                <div class="card-title">الحاسبة الغذائية الشاملة وتقييم الحالة</div>
+            </div>
+            <div class="card-desc">
+                تقييم متكامل للاحتياجات الغذائية مع مراعاة الفئة العمرية، النشاط، والحالات الفسيولوجية (الحمل والرضاعة).
+            </div>
+        </a>
+
+        <div class="footer">
+            جميع الحسابات استرشادية ولا تغني عن الاستشارة الطبية المتخصصة
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<div dir="rtl" style="max-width:600px;margin:20px auto;padding:25px;border-radius:16px;background:#f8fbf9;border:1px solid #cce3d6;font-family:Tahoma,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,0.06);">
+  <div style="text-align:center;border-bottom:2px solid #2e7d32;padding-bottom:12px;margin-bottom:20px;">
+    <h2 style="color:#1b5e20;margin:0 0 4px 0;font-size:22px;">د. ولاء الشافعي</h2>
+    <p style="color:#388e3c;margin:0 0 8px 0;font-size:15px;font-weight:bold;">أخصائية تغذية علاجية</p>
+    <span style="display:inline-block;background:#e8f5e9;color:#2e7d32;padding:4px 14px;border-radius:20px;font-size:13px;font-weight:bold;">الحاسبة الغذائية الشاملة وتقييم الحالة الصحية</span>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:180px;">
+      <label style="display:block;margin-bottom:5px;font-weight:bold;color:#333;font-size:14px;">النوع:</label>
+      <select id="g1" onchange="document.getElementById('fb1').style.display=(this.value==='f')?'block':'none';if(this.value!=='f')document.getElementById('fs1').value='no';" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;background:#fff;">
+        <option value="f">أنثى</option>
+        <option value="m">ذكر</option>
+      </select>
+    </div>
+    <div style="flex:1;min-width:180px;">
+      <label style="display:block;margin-bottom:5px;font-weight:bold;color:#333;font-size:14px;">السن (سنة):</label>
+      <input type="number" id="a1" placeholder="مثال: 32" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;">
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:180px;">
+      <label style="display:block;margin-bottom:5px;font-weight:bold;color:#333;font-size:14px;">الوزن الحالي (كجم):</label>
+      <input type="number" id="w1" placeholder="مثال: 75" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;">
+    </div>
+    <div style="flex:1;min-width:180px;">
+      <label style="display:block;margin-bottom:5px;font-weight:bold;color:#333;font-size:14px;">الطول (سم):</label>
+      <input type="number" id="h1" placeholder="مثال: 165" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;">
+    </div>
+  </div>
+
+  <div style="margin-bottom:12px;">
+    <label style="display:block;margin-bottom:5px;font-weight:bold;color:#333;font-size:14px;">مستوى النشاط اليومي:</label>
+    <select id="ac1" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;background:#fff;">
+      <option value="1.2">خامل (عمل مكتبي / حركة قليلة جداً)</option>
+      <option value="1.375">نشاط خفيف (مشي أو رياضة 1-3 أيام بالأسبوع)</option>
+      <option value="1.55">نشاط متوسط (رياضة 3-5 أيام بالأسبوع)</option>
+      <option value="1.725">نشاط عالي (تمارين شاقة 6-7 أيام بالأسبوع)</option>
+      <option value="1.9">نشاط فائق (رياضي محترف / مجهود شاق يومياً)</option>
+    </select>
+  </div>
+
+  <div id="fb1" style="margin-bottom:12px;padding:10px;background:#fff8e1;border:1px solid #ffe082;border-radius:8px;">
+    <label style="display:block;margin-bottom:5px;font-weight:bold;color:#795548;font-size:14px;">الحالة الفسيولوجية (للإناث):</label>
+    <select id="fs1" style="width:100%;padding:9px;border-radius:6px;border:1px solid #d7ccc8;background:#fff;">
+      <option value="no">لا يوجد حمل أو رضاعة</option>
+      <option value="p1">حامل - الثلث الأول (الشهور 1 - 3)</option>
+      <option value="p2">حامل - الثلث الثاني (الشهور 4 - 6)</option>
+      <option value="p3">حامل - الثلث الثالث (الشهور 7 - 9)</option>
+      <option value="l1">مرضع - أول 6 شهور بعد الولادة</option>
+      <option value="l2">مرضع - بعد 6 شهور من الولادة</option>
+    </select>
+  </div>
+
+  <div style="margin-bottom:18px;padding:10px;background:#f1f8e9;border:1px solid #c5e1a5;border-radius:8px;">
+    <label style="display:block;margin-bottom:6px;font-weight:bold;color:#2e7d32;font-size:14px;">هل تعاني من أي من الحالات الصحية التالية؟</label>
+    <div style="display:flex;gap:15px;flex-wrap:wrap;font-size:14px;color:#333;">
+      <label style="cursor:pointer;"><input type="checkbox" id="c1"> مرض السكري</label>
+      <label style="cursor:pointer;"><input type="checkbox" id="c2"> ارتفاع ضغط الدم</label>
+      <label style="cursor:pointer;"><input type="checkbox" id="c3"> أمراض الكلى</label>
+    </div>
+  </div>
+
+  <button type="button" onclick="var g=document.getElementById('g1').value,a=parseFloat(document.getElementById('a1').value),w=parseFloat(document.getElementById('w1').value),h=parseFloat(document.getElementById('h1').value),ac=parseFloat(document.getElementById('ac1').value),fs=(g==='f')?document.getElementById('fs1').value:'no';if(!a||!w||!h||a<10||h<100||w<25){alert('يرجى إدخال العمر والوزن والطول بشكل صحيح.');return;}var hi=h/2.54,id=(g==='m')?(50+2.3*(hi-60)):(45.5+2.3*(hi-60));if(id<35)id=(h-100)*0.9;var bm=(w/((h/100)*(h/100))).toFixed(1),bs=(bm<18.5)?'نحافة':(bm<25)?'وزن مثالي':(bm<30)?'زيادة وزن':'سمنة',td=Math.round(((10*w)+(6.25*h)-(5*a)+((g==='m')?5:-161))*ac),ex=0,nt=[];if(fs==='p1')nt.push('• <b>الحمل (الثلث الأول):</b> لا تحتاجين لزيادة في السعرات حالياً، ركزي على جودة الغذاء وحمض الفوليك وتجنب إنقاص الوزن.');if(fs==='p2'){ex=340;nt.push('• <b>الحمل (الثلث الثاني):</b> تم إضافة 340 سعرة حرارية لاحتياجك الأساسي لدعم نمو الجنين.');}if(fs==='p3'){ex=450;nt.push('• <b>الحمل (الثلث الثالث):</b> تم إضافة 450 سعرة حرارية لاحتياجك الأساسي لتغذية الجنين.');}if(fs==='l1'){ex=500;nt.push('• <b>الرضاعة (أول 6 شهور):</b> تم إضافة 500 سعرة لضمان إدرار الحليب. يُمنع إنقاص الوزن القاسي حالياً.');}if(fs==='l2'){ex=400;nt.push('• <b>الرضاعة (بعد 6 شهور):</b> تم إضافة 400 سعرة حرارية لدعم الرضاعة والحفاظ على طاقتك.');}var m=td+ex,hd=(fs==='p1'||fs==='p2'||fs==='p3'||fs==='l1');document.getElementById('li2').style.display=hd?'none':'block';document.getElementById('li4').style.display=hd?'none':'block';if(document.getElementById('c1').checked)nt.push('• <b>مرض السكري:</b> وزّعي السعرات على وجبات صغيرة ومنتظمة مع اختيار الكربوهيدرات المعقدة منخفضة المؤشر الجلايسيمي.');if(document.getElementById('c2').checked)nt.push('• <b>ارتفاع ضغط الدم:</b> قللي الصوديوم (الملح) لأقل من 1500-2000 مجم يومياً، وركزي على نظام DASH الغني بالبوتاسيوم.');if(document.getElementById('c3').checked)nt.push('• <b>أمراض الكلى:</b> يجب ضبط كمية البروتين، البوتاسيوم، الفسفور، والسوائل بدقة حسب مرحلة الكلى والتحاليل تحت إشراف مباشر.');document.getElementById('id1').innerText=id.toFixed(1)+' كجم';document.getElementById('bm1').innerText=bm+' ('+bs+')';document.getElementById('k1').innerText=m;document.getElementById('k2').innerText=Math.max(1200,m-500);document.getElementById('k3').innerText=m+450;document.getElementById('k4').innerText=m+300;var nb=document.getElementById('nb1');if(nt.length>0){document.getElementById('nt1').innerHTML=nt.join('<br>');nb.style.display='block';}else{nb.style.display='none';}document.getElementById('res1').style.display='block';" style="width:100%;padding:13px;background:#2e7d32;color:#fff;border:none;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer;">احسب احتياجاتك وتقييمك الغذائي الآن</button>
+
+  <div id="res1" style="display:none;margin-top:20px;padding:18px;background:#fff;border:2px solid #2e7d32;border-radius:12px;">
+    <h3 style="text-align:center;color:#1b5e20;margin:0 0 12px 0;border-bottom:1px solid #eee;padding-bottom:8px;">تقريرك الغذائي المبدئي</h3>
+    <div style="display:flex;justify-content:space-around;background:#e8f5e9;padding:10px;border-radius:8px;margin-bottom:12px;text-align:center;flex-wrap:wrap;gap:10px;">
+      <div><span style="display:block;font-size:12px;color:#555;">الوزن المثالي التقريبي</span><strong id="id1" style="font-size:17px;color:#1b5e20;"></strong></div>
+      <div><span style="display:block;font-size:12px;color:#555;">مؤشر كتلة الجسم (BMI)</span><strong id="bm1" style="font-size:17px;color:#1b5e20;"></strong></div>
+    </div>
+    <ul style="list-style:none;padding:0;margin:0 0 12px 0;font-size:14px;">
+      <li style="padding:8px;background:#f9f9f9;border-right:4px solid #0277bd;margin-bottom:6px;"><strong>لحفظ الوزن الحالي:</strong> <span id="k1" style="color:#0277bd;font-weight:bold;"></span> سعرة/يوم</li>
+      <li id="li2" style="padding:8px;background:#f9f9f9;border-right:4px solid #e65100;margin-bottom:6px;"><strong>لإنقاص الوزن بأمان:</strong> <span id="k2" style="color:#e65100;font-weight:bold;"></span> سعرة/يوم</li>
+      <li style="padding:8px;background:#f9f9f9;border-right:4px solid #2e7d32;margin-bottom:6px;"><strong>لزيادة الوزن (علاج النحافة):</strong> <span id="k3" style="color:#2e7d32;font-weight:bold;"></span> سعرة/يوم</li>
+      <li id="li4" style="padding:8px;background:#f9f9f9;border-right:4px solid #6a1b9a;"><strong>لبناء كتلة عضلية صافية:</strong> <span id="k4" style="color:#6a1b9a;font-weight:bold;"></span> سعرة/يوم</li>
+    </ul>
+    <div id="nb1" style="display:none;padding:12px;background:#fff3e0;border:1px solid #ffb74d;border-radius:8px;margin-bottom:12px;font-size:13.5px;color:#4e342e;line-height:1.6;">
+      <strong style="display:block;color:#d84315;margin-bottom:4px;">توصيات د. ولاء الشافعي لحالتك الصحية:</strong>
+      <div id="nt1"></div>
+    </div>
+    <div style="text-align:center;">
+      <a href="/shop" style="display:inline-block;padding:10px 22px;background:#ff9800;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;font-size:14px;">احصل على نظامك الغذائي المخصص (PDF) الآن</a>
+    </div>
+  </div>
+</div>

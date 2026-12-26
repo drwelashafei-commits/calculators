@@ -1,0 +1,74 @@
+<div dir="rtl" style="max-width:600px;margin:20px auto;padding:25px;border-radius:16px;background:#f8fbf9;border:1px solid #cce3d6;font-family:Tahoma,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,0.06);">
+  <div style="text-align:center;border-bottom:2px solid #2e7d32;padding-bottom:12px;margin-bottom:20px;">
+    <h2 style="color:#1b5e20;margin:0 0 4px 0;font-size:22px;">د. ولاء الشافعي</h2>
+    <p style="color:#388e3c;margin:0 0 8px 0;font-size:15px;font-weight:bold;">أخصائية تغذية علاجية</p>
+
+<div dir="rtl" style="max-width: 500px; margin: 20px auto; padding: 25px; border-radius: 12px; background-color: #f4f9fc; border: 1px solid #cce3f0; font-family: Tahoma, Arial, sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+  <h3 style="text-align: center; color: #0277bd; margin-bottom: 20px;">حاسبة الوزن المثالي واحتياج الماء اليومي</h3>
+  
+  <div style="margin-bottom: 15px;">
+    <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">النوع:</label>
+    <select id="water_gender" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+      <option value="female">أنثى</option>
+      <option value="male">ذكر</option>
+    </select>
+  </div>
+
+  <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+    <div style="flex: 1;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">الطول (سم):</label>
+      <input type="number" id="water_height" placeholder="مثال: 165" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+    </div>
+    <div style="flex: 1;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">الوزن الحالي (كجم):</label>
+      <input type="number" id="water_weight" placeholder="مثال: 70" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+    </div>
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">هل تمارس الرياضة بانتظام؟</label>
+    <select id="water_exercise" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+      <option value="0">لا، نشاطي يومي عادي</option>
+      <option value="0.5">نعم، 30 إلى 45 دقيقة يومياً</option>
+      <option value="1">نعم، تمارين شاقة أكثر من ساعة</option>
+    </select>
+  </div>
+
+  <button onclick="calculateIdealWater()" style="width: 100%; padding: 12px; background-color: #0277bd; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer;">احسب النتيجة</button>
+
+  <div id="water_result" style="display: none; margin-top: 20px; padding: 15px; background-color: #e1f5fe; border-radius: 8px; text-align: center;">
+    <p style="margin: 5px 0; font-size: 16px; color: #01579b;">الوزن المثالي التقريبي لجسمك: <strong id="res_ideal_weight"></strong> كجم</p>
+    <p style="margin: 10px 0; font-size: 17px; color: #01579b;">احتياجك اليومي من الماء: <strong id="res_water_liters"></strong> لتر (حوالي <strong id="res_water_cups"></strong> أكواب)</p>
+    <a href="/shop" style="display: inline-block; margin-top: 10px; padding: 8px 16px; background-color: #2e7d32; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">اكتشف أنظمتنا الغذائية الصحية</a>
+  </div>
+</div>
+
+<script>
+function calculateIdealWater() {
+  var gender = document.getElementById('water_gender').value;
+  var height = parseFloat(document.getElementById('water_height').value);
+  var weight = parseFloat(document.getElementById('water_weight').value);
+  var extraWater = parseFloat(document.getElementById('water_exercise').value);
+
+  if (!height || !weight || height < 100) {
+    alert("يرجى إدخال الطول والوزن بشكل صحيح.");
+    return;
+  }
+
+  var heightInches = height / 2.54;
+  var baseInches = 60;
+  var idealWeight = (gender === 'male') 
+    ? 50 + (2.3 * (heightInches - baseInches)) 
+    : 45.5 + (2.3 * (heightInches - baseInches));
+  
+  if (idealWeight < 35) idealWeight = (height - 100) * 0.9;
+
+  var waterLiters = (weight * 0.033) + extraWater;
+  var waterCups = Math.round((waterLiters * 1000) / 250);
+
+  document.getElementById('res_ideal_weight').innerText = idealWeight.toFixed(1);
+  document.getElementById('res_water_liters').innerText = waterLiters.toFixed(1);
+  document.getElementById('res_water_cups').innerText = waterCups;
+  document.getElementById('water_result').style.display = 'block';
+}
+</script>

@@ -1,0 +1,82 @@
+<div dir="rtl" style="max-width:600px;margin:20px auto;padding:25px;border-radius:16px;background:#f8fbf9;border:1px solid #cce3d6;font-family:Tahoma,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,0.06);">
+  <div style="text-align:center;border-bottom:2px solid #2e7d32;padding-bottom:12px;margin-bottom:20px;">
+    <h2 style="color:#1b5e20;margin:0 0 4px 0;font-size:22px;">د. ولاء الشافعي</h2>
+    <p style="color:#388e3c;margin:0 0 8px 0;font-size:15px;font-weight:bold;">أخصائية تغذية علاجية</p>
+
+<div dir="rtl" style="max-width: 500px; margin: 20px auto; padding: 25px; border-radius: 12px; background-color: #f9fbf9; border: 1px solid #d4e6d4; font-family: Tahoma, Arial, sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+  <h3 style="text-align: center; color: #2e7d32; margin-bottom: 20px;">حاسبة السعرات الحرارية ومؤشر الكتلة</h3>
+  
+  <div style="margin-bottom: 15px;">
+    <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">النوع:</label>
+    <select id="calc_gender" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+      <option value="female">أنثى</option>
+      <option value="male">ذكر</option>
+    </select>
+  </div>
+
+  <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+    <div style="flex: 1;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">العمر (سنة):</label>
+      <input type="number" id="calc_age" placeholder="مثال: 30" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+    </div>
+    <div style="flex: 1;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">الوزن (كجم):</label>
+      <input type="number" id="calc_weight" placeholder="مثال: 70" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+    </div>
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">الطول (سم):</label>
+    <input type="number" id="calc_height" placeholder="مثال: 165" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">مستوى النشاط اليومي:</label>
+    <select id="calc_activity" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+      <option value="1.2">خامل (عمل مكتبي بدون رياضة)</option>
+      <option value="1.375">نشاط خفيف (رياضة 1-3 أيام بالأسبوع)</option>
+      <option value="1.55">نشاط متوسط (رياضة 3-5 أيام بالأسبوع)</option>
+      <option value="1.725">نشاط عالي (رياضة يومية شاقة)</option>
+    </select>
+  </div>
+
+  <button onclick="calculateNutrition()" style="width: 100%; padding: 12px; background-color: #2e7d32; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer;">احسب الآن</button>
+
+  <div id="calc_result" style="display: none; margin-top: 20px; padding: 15px; background-color: #e8f5e9; border-radius: 8px; text-align: center;">
+    <p style="margin: 5px 0; font-size: 16px; color: #1b5e20;">مؤشر كتلة الجسم (BMI): <strong id="res_bmi"></strong> (<span id="res_status"></span>)</p>
+    <p style="margin: 10px 0; font-size: 18px; color: #1b5e20;">احتياجك اليومي: <strong id="res_calories"></strong> سعرة حرارية</p>
+    <a href="/shop" style="display: inline-block; margin-top: 10px; padding: 8px 16px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">تصفح الأنظمة الغذائية المناسبة لك</a>
+  </div>
+</div>
+
+<script>
+function calculateNutrition() {
+  var gender = document.getElementById('calc_gender').value;
+  var age = parseFloat(document.getElementById('calc_age').value);
+  var weight = parseFloat(document.getElementById('calc_weight').value);
+  var height = parseFloat(document.getElementById('calc_height').value);
+  var activity = parseFloat(document.getElementById('calc_activity').value);
+
+  if (!age || !weight || !height) {
+    alert("يرجى إدخال العمر والوزن والطول بشكل صحيح.");
+    return;
+  }
+
+  var heightM = height / 100;
+  var bmi = (weight / (heightM * heightM)).toFixed(1);
+  var status = "";
+  if (bmi < 18.5) status = "نحافة";
+  else if (bmi < 25) status = "وزن مثالي";
+  else if (bmi < 30) status = "زيادة في الوزن";
+  else status = "سمنة";
+
+  var bmr = (10 * weight) + (6.25 * height) - (5 * age);
+  bmr += (gender === 'male') ? 5 : -161;
+  var tdee = Math.round(bmr * activity);
+
+  document.getElementById('res_bmi').innerText = bmi;
+  document.getElementById('res_status').innerText = status;
+  document.getElementById('res_calories').innerText = tdee;
+  document.getElementById('calc_result').style.display = 'block';
+}
+</script>
